@@ -4820,6 +4820,15 @@ src="https://www.facebook.com/tr?id=1208230168032417&ev=PageView&noscript=1"
         body: JSON.stringify(payload)
       }).catch(function () {});
     } catch (e) {}
+    // Also send to Nutshell CRM via the storygroup.io lead endpoint (netlify/functions/nutshell-lead.mjs).
+    // text/plain keeps it a simple cross-origin request (no preflight), so keepalive survives the redirect.
+    try {
+      fetch('https://storygroup.io/api/lead', {
+        method: 'POST', keepalive: true,
+        headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (e) {}
     if (window.fbq) {
       fbq('track', 'Lead', {content_name: 'Free Visibility Review', content_category: 'exit_intent'}, {eventID: eventId});
       fbq('trackCustom', 'ExitIntentLead', {content_name: 'Free Visibility Review'});

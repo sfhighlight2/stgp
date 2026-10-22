@@ -4241,6 +4241,15 @@ select.form-control:invalid{color:#667085;}
         body: JSON.stringify(payload)
       }).catch(function () {});
     } catch (e) {}
+    // Also send to Nutshell CRM via the storygroup.io lead endpoint (netlify/functions/nutshell-lead.mjs).
+    // text/plain keeps it a simple cross-origin request (no preflight), so keepalive survives the redirect.
+    try {
+      fetch('https://storygroup.io/api/lead', {
+        method: 'POST', keepalive: true,
+        headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (e) {}
 
     if (window.fbq) fbq('trackCustom', 'AssessmentSubmitted', {content_name: 'ITI Assessment'});
     setTimeout(function () { window.location.href = 'thankyou.html'; }, 250);
